@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lotte World Adventure - Mobile Companion & Tour Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            .print-break-inside-avoid {
+                break-inside: avoid;
+            }
+            body {
+                background-color: white !important;
+                color: black !important;
+                padding-bottom: 0 !important;
+            }
+            .shadow-xl, .shadow-lg, .shadow-md, .shadow-2xl {
+                box-shadow: none !important;
+            }
+            .border {
+                border-color: #e5e7eb !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen pb-24 antialiased selection:bg-rose-500 selection:text-white">
+
+    <!-- Top Status / Header Bar -->
+    <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800/80 no-print">
+        <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2.5">
+                <div class="bg-gradient-to-tr from-rose-600 to-amber-500 text-white p-2 rounded-xl shadow-md shadow-rose-600/20">
+                    <i data-lucide="castle" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-sm text-white tracking-wide">LOTTE WORLD</h1>
+                    <p class="text-[10px] font-semibold text-rose-400 uppercase tracking-wider">Adventure & Magic Island</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2">
+                <button onclick="window.print()" title="Download / Print PDF" class="flex items-center space-x-1.5 bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700/80 px-3 py-1.5 rounded-xl text-xs font-semibold transition active:scale-95">
+                    <i data-lucide="file-down" class="w-4 h-4"></i>
+                    <span>PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-md mx-auto px-4 pt-3 space-y-5">
+
+        <!-- Hero Carousel Banner (USJ App Style) -->
+        <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-slate-800 bg-slate-900 group">
+            <div class="relative h-52 sm:h-60 w-full overflow-hidden">
+                <!-- Background Image & Gradient overlay -->
+                <img src="https://images.unsplash.com/photo-1512470876302-972faa2aa9a4?q=80&w=1000&auto=format&fit=crop" 
+                     alt="Lotte World Winter Festival" 
+                     class="w-full h-full object-cover object-center transform group-hover:scale-105 transition duration-700"
+                     onerror="this.src='https://placehold.co/600x400/881337/ffffff?text=Lotte+World+Winter+Miracle'" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+                
+                <!-- Tag & Caption -->
+                <div class="absolute top-3 left-3 bg-rose-600/90 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider border border-rose-400/30">
+                    Winter Miracle 2026
+                </div>
+
+                <div class="absolute bottom-4 left-4 right-4 space-y-1">
+                    <p class="text-xs font-medium text-amber-300">Lotte World Town Festival</p>
+                    <h2 class="text-xl font-extrabold text-white leading-tight drop-shadow-md">
+                        2026 Christmas Market & Express Night Tour
+                    </h2>
+                    <!-- Carousel Pagination Dots -->
+                    <div class="flex items-center justify-center space-x-1.5 pt-2 no-print">
+                        <span class="w-5 h-2 bg-rose-500 rounded-full transition-all"></span>
+                        <span class="w-2 h-2 bg-slate-500/80 rounded-full"></span>
+                        <span class="w-2 h-2 bg-slate-500/80 rounded-full"></span>
+                        <span class="w-2 h-2 bg-slate-500/80 rounded-full"></span>
+                        <span class="w-2 h-2 bg-slate-500/80 rounded-full"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Today's Park Hours Banner -->
+        <div class="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 border border-blue-700/40 rounded-2xl p-3 flex items-center justify-between shadow-lg">
+            <div class="flex items-center space-x-3">
+                <div class="bg-blue-500/20 text-blue-300 p-2 rounded-xl">
+                    <i data-lucide="clock" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <div class="text-[11px] uppercase font-bold text-blue-300 tracking-wider">Today's Park Hours</div>
+                    <div class="text-sm font-extrabold text-white">16.30 KST - 21.00 KST</div>
+                </div>
+            </div>
+            <span class="text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2 py-1 rounded-lg">
+                After4 Pass
+            </span>
+        </div>
+
+        <!-- App Quick Action Grid (USJ Style Features Menu) -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-xl no-print">
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 px-1">Quick Features</div>
+            <div class="grid grid-cols-3 gap-3 text-center">
+                
+                <button onclick="scrollToTimeline()" class="flex flex-col items-center p-2.5 rounded-xl bg-slate-800/60 hover:bg-slate-800 border border-slate-700/50 transition active:scale-95">
+                    <div class="text-rose-400 mb-1.5">
+                        <i data-lucide="timer" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-[11px] font-bold text-slate-200 leading-tight">Wait Times & Schedule</span>
+                </button>
+
+                <button onclick="openModal('ticketModal')" class="flex flex-col items-center p-2.5 rounded-xl bg-slate-800/60 hover:bg-slate-800 border border-slate-700/50 transition active:scale-95">
+                    <div class="text-amber-400 mb-1.5">
+                        <i data-lucide="ticket" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-[11px] font-bold text-slate-200 leading-tight">Magic Pass & eTickets</span>
+                </button>
+
+                <button onclick="filterAttractions('horror')" class="flex flex-col items-center p-2.5 rounded-xl bg-slate-800/60 hover:bg-slate-800 border border-slate-700/50 transition active:scale-95">
+                    <div class="text-purple-400 mb-1.5">
+                        <i data-lucide="ghost" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-[11px] font-bold text-slate-200 leading-tight">Horror Rides</span>
+                </button>
+
+                <button onclick="openModal('foodModal')" class="flex flex-col items-center p-2.5 rounded-xl bg-slate-800/60 hover:bg-slate-800 border border-slate-700/50 transition active:scale-95">
+                    <div class="text-emerald-400 mb-1.5">
+                        <i data-lucide="utensils" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-[11px] font-bold text-slate-200 leading-tight">Food & Dining</span>
+                </button>
+
+                <button onclick="openModal('mapModal')" class="flex flex-col items-center p-2.5 rounded-xl bg-slate-800/60 hover:bg-slate-800 border border-slate-700/50 transition active:scale-95">
+                    <div class="text-blue-400 mb-1.5">
+                        <i data-lucide="map" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-[11px] font-bold text-slate-200 leading-tight">Interactive Map</span>
+                </button>
+
+                <button onclick="filterAttractions('mall')" class="flex flex-col items-center p-2.5 rounded-xl bg-slate-800/60 hover:bg-slate-800 border border-slate-700/50 transition active:scale-95">
+                    <div class="text-pink-400 mb-1.5">
+                        <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-[11px] font-bold text-slate-200 leading-tight">Christmas Market</span>
+                </button>
+
+            </div>
+        </div>
+
+        <!-- Featured Section Header -->
+        <div class="flex items-center justify-between pt-2">
+            <div>
+                <h3 class="text-lg font-black text-white flex items-center gap-2">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-rose-500"></i>
+                    Express Itinerary Checklist
+                </h3>
+                <p class="text-xs text-slate-400">Senin, 30 November 2026 (16.30 - 22.00 KST)</p>
+            </div>
+            <button onclick="resetChecklist()" class="text-xs font-semibold text-rose-400 hover:underline no-print">Reset</button>
+        </div>
+
+        <!-- Interactive Schedule List -->
+        <div id="timelineContainer" class="space-y-3">
+
+            <!-- Slot 1 -->
+            <div class="attraction-card horror bg-slate-900 border border-slate-800 rounded-2xl p-4 transition-all print-break-inside-avoid">
+                <div class="flex items-start gap-3">
+                    <input type="checkbox" id="task-1" onchange="toggleCard('card-1')" class="mt-1 w-5 h-5 rounded border-slate-700 text-rose-600 focus:ring-rose-500 focus:ring-offset-slate-900 bg-slate-950 accent-rose-600 cursor-pointer no-print">
+                    <div id="card-1" class="flex-1 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 px-2 py-0.5 rounded-full">
+                                16.30 – 16.45 KST
+                            </span>
+                            <span class="text-[10px] text-slate-400 bg-slate-800 px-2 py-0.5 rounded-md font-medium">Adventure 1F</span>
+                        </div>
+                        <h4 class="font-bold text-white text-sm sm:text-base">Masuk & Amankan Slot Rumah Hantu</h4>
+                        <p class="text-slate-300 text-xs">
+                            Gunakan Tiket After4. Langsung menuju loket <strong>The Haunted House / Tomb of Horror</strong> untuk ambil reservasi jam 18.00/18.30.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slot 2 -->
+            <div class="attraction-card ride bg-slate-900 border border-slate-800 rounded-2xl p-4 transition-all print-break-inside-avoid">
+                <div class="flex items-start gap-3">
+                    <input type="checkbox" id="task-2" onchange="toggleCard('card-2')" class="mt-1 w-5 h-5 rounded border-slate-700 text-rose-600 focus:ring-rose-500 focus:ring-offset-slate-900 bg-slate-950 accent-rose-600 cursor-pointer no-print">
+                    <div id="card-2" class="flex-1 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 px-2 py-0.5 rounded-full">
+                                16.45 – 17.45 KST
+                            </span>
+                            <span class="text-[10px] text-slate-400 bg-slate-800 px-2 py-0.5 rounded-md font-medium">Adventure 3F</span>
+                        </div>
+                        <h4 class="font-bold text-white text-sm sm:text-base">KONG x GODZILLA: THE RIDE</h4>
+                        <p class="text-slate-300 text-xs">
+                            Simulator 4D imersif terpopuler (tanpa Magic Pass). Antrean paling padat, prioritaskan pertama kali. Durasi 11 mnt.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slot 3 -->
+            <div class="attraction-card ride bg-slate-900 border border-slate-800 rounded-2xl p-4 transition-all print-break-inside-avoid">
+                <div class="flex items-start gap-3">
+                    <input type="checkbox" id="task-3" onchange="toggleCard('card-3')" class="mt-1 w-5 h-5 rounded border-slate-700 text-rose-600 focus:ring-rose-500 focus:ring-offset-slate-900 bg-slate-950 accent-rose-600 cursor-pointer no-print">
+                    <div id="card-3" class="flex-1 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-full">
+                                17.45 – 18.30 KST
+                            </span>
+                            <span class="text-[10px] text-amber-300 bg-amber-950/60 px-2 py-0.5 rounded-md font-medium">Magic Island (Outdoor)</span>
+                        </div>
+                        <h4 class="font-bold text-white text-sm sm:text-base">Atlantis Adventure / The Comet Express</h4>
+                        <p class="text-slate-300 text-xs">
+                            Kejar sebelum area outdoor tutup lebih awal. Atlantis (bila antrean &lt;45 mnt) atau Comet Express (dark coaster indoor berputar).
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slot 4 -->
+            <div class="attraction-card horror bg-slate-900 border border-slate-800 rounded-2xl p-4 transition-all print-break-inside-avoid">
+                <div class="flex items-start gap-3">
+                    <input type="checkbox" id="task-4" onchange="toggleCard('card-4')" class="mt-1 w-5 h-5 rounded border-slate-700 text-rose-600 focus:ring-rose-500 focus:ring-offset-slate-900 bg-slate-950 accent-rose-600 cursor-pointer no-print">
+                    <div id="card-4" class="flex-1 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30 px-2 py-0.5 rounded-full">
+                                18.30 – 19.15 KST
+                            </span>
+                            <span class="text-[10px] text-slate-400 bg-slate-800 px-2 py-0.5 rounded-md font-medium">Horror Zone</span>
+                        </div>
+                        <h4 class="font-bold text-white text-sm sm:text-base">The Haunted House / Tomb of Horror</h4>
+                        <p class="text-slate-300 text-xs">
+                            Masuk wahana rumah hantu saat langit malam Seoul sudah gelap gulita untuk sensasi imersif & menyeramkan maksimal.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slot 5 -->
+            <div class="attraction-card food bg-slate-900 border border-slate-800 rounded-2xl p-4 transition-all print-break-inside-avoid">
+                <div class="flex items-start gap-3">
+                    <input type="checkbox" id="task-5" onchange="toggleCard('card-5')" class="mt-1 w-5 h-5 rounded border-slate-700 text-rose-600 focus:ring-rose-500 focus:ring-offset-slate-900 bg-slate-950 accent-rose-600 cursor-pointer no-print">
+                    <div id="card-5" class="flex-1 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full">
+                                19.15 – 19.50 KST
+                            </span>
+                            <span class="text-[10px] text-slate-400 bg-slate-800 px-2 py-0.5 rounded-md font-medium">Adventure 1F / B1</span>
+                        </div>
+                        <h4 class="font-bold text-white text-sm sm:text-base">Makan Malam Cepat di Taman</h4>
+                        <p class="text-slate-300 text-xs">
+                            Pilih snack bar / food court area indoor tanpa antrean restoran panjang. Jangan keluar gerbang tiket dulu.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slot 6 -->
+            <div class="attraction-card ride bg-slate-900 border border-slate-800 rounded-2xl p-4 transition-all print-break-inside-avoid">
+                <div class="flex items-start gap-3">
+                    <input type="checkbox" id="task-6" onchange="toggleCard('card-6')" class="mt-1 w-5 h-5 rounded border-slate-700 text-rose-600 focus:ring-rose-500 focus:ring-offset-slate-900 bg-slate-950 accent-rose-600 cursor-pointer no-print">
+                    <div id="card-6" class="flex-1 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 px-2 py-0.5 rounded-full">
+                                19.50 – 20.20 KST
+                            </span>
+                            <span class="text-[10px] text-slate-400 bg-slate-800 px-2 py-0.5 rounded-md font-medium">Adventure 4F / 2F</span>
+                        </div>
+                        <h4 class="font-bold text-white text-sm sm:text-base">Pharaoh's Fury / French Revolution</h4>
+                        <p class="text-slate-300 text-xs">
+                            Antrean indoor melandai menjelang tutup. Pilih Pharaoh's Fury (dark ride makam kuno) atau French Revolution coaster.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slot 7 -->
+            <div class="attraction-card mall bg-slate-900 border border-slate-800 rounded-2xl p-4 transition-all print-break-inside-avoid">
+                <div class="flex items-start gap-3">
+                    <input type="checkbox" id="task-7" onchange="toggleCard('card-7')" class="mt-1 w-5 h-5 rounded border-slate-700 text-rose-600 focus:ring-rose-500 focus:ring-offset-slate-900 bg-slate-950 accent-rose-600 cursor-pointer no-print">
+                    <div id="card-7" class="flex-1 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold bg-pink-500/20 text-pink-300 border border-pink-500/30 px-2 py-0.5 rounded-full">
+                                20.20 – 22.00 KST
+                            </span>
+                            <span class="text-[10px] text-pink-300 bg-pink-950/60 px-2 py-0.5 rounded-md font-medium">Lotte World Mall</span>
+                        </div>
+                        <h4 class="font-bold text-white text-sm sm:text-base">Lotte Mall & 2026 Christmas Market</h4>
+                        <p class="text-slate-300 text-xs">
+                            Keluar taman via terowongan bawah tanah menuju Lotte World Mall & kunjungi Christmas Market outdoor di World Park.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- App Style Bottom Navigation Bar (USJ App Style) -->
+    <nav class="fixed bottom-0 left-0 right-0 z-50 bg-slate-900/95 backdrop-blur-lg border-t border-slate-800 py-2 px-6 no-print">
+        <div class="max-w-md mx-auto flex items-center justify-between">
+            
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="flex flex-col items-center text-rose-500">
+                <i data-lucide="home" class="w-5 h-5"></i>
+                <span class="text-[10px] font-semibold mt-1">Home</span>
+            </button>
+
+            <button onclick="openModal('mapModal')" class="flex flex-col items-center text-slate-400 hover:text-slate-200 transition">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                <span class="text-[10px] font-semibold mt-1">Map</span>
+            </button>
+
+            <button onclick="openModal('ticketModal')" class="flex flex-col items-center text-slate-400 hover:text-slate-200 transition">
+                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                <span class="text-[10px] font-semibold mt-1">Buy Ticket</span>
+            </button>
+
+            <button onclick="openModal('profileModal')" class="flex flex-col items-center text-slate-400 hover:text-slate-200 transition">
+                <i data-lucide="user" class="w-5 h-5"></i>
+                <span class="text-[10px] font-semibold mt-1">My Lotte</span>
+            </button>
+
+        </div>
+    </nav>
+
+    <!-- Modals for Interactive App Features -->
+
+    <!-- Modal 1: Map -->
+    <div id="mapModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-sm p-5 space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <h3 class="font-bold text-white text-base flex items-center gap-2">
+                    <i data-lucide="map" class="w-5 h-5 text-blue-400"></i> Peta Pemandu Lotte World
+                </h3>
+                <button onclick="closeModal('mapModal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="space-y-3 text-xs text-slate-300">
+                <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700">
+                    <span class="font-bold text-rose-400 block mb-1">🏰 Indoor (Adventure Park)</span>
+                    Lantai 1F (Gerbang/Food Court), 2F (French Revolution), 3F (Kong x Godzilla), 4F (Pharaoh's Fury).
+                </div>
+                <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700">
+                    <span class="font-bold text-amber-400 block mb-1">🎡 Outdoor (Magic Island)</span>
+                    Dapat diakses melalui jembatan penghubung 2F. Lokasi Atlantis Adventure & Comet Express.
+                </div>
+                <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700">
+                    <span class="font-bold text-pink-400 block mb-1">🎄 World Park & Mall</span>
+                    Area luar mall tempat berlangsungnya 2026 Lotte Town Christmas Market (buka s.d. 22.00 KST).
+                </div>
+            </div>
+            <button onclick="closeModal('mapModal')" class="w-full py-2.5 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-xl text-xs transition">
+                Tutup Peta
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal 2: Tickets -->
+    <div id="ticketModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-sm p-5 space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <h3 class="font-bold text-white text-base flex items-center gap-2">
+                    <i data-lucide="ticket" class="w-5 h-5 text-amber-400"></i> Informasi Tiket After4
+                </h3>
+                <button onclick="closeModal('ticketModal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="space-y-2 text-xs text-slate-300">
+                <p><strong>Jenis Tiket:</strong> After4 Pass (Masuk setelah pukul 16.00 KST)</p>
+                <p><strong>Harga:</strong> ~35.000 - 43.000 KRW (Jauh lebih terjangkau daripada 1-Day Pass)</p>
+                <p><strong>Lokasi Pembelian:</strong> Loket fisik gerbang utama / Aplikasi Resmi Lotte World / Klook / Trazy.</p>
+            </div>
+            <button onclick="closeModal('ticketModal')" class="w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl text-xs transition">
+                Mengerti
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal 3: Dining -->
+    <div id="foodModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-sm p-5 space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <h3 class="font-bold text-white text-base flex items-center gap-2">
+                    <i data-lucide="utensils" class="w-5 h-5 text-emerald-400"></i> Panduan Kuliner Cepat
+                </h3>
+                <button onclick="closeModal('foodModal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="space-y-2 text-xs text-slate-300">
+                <p><strong>Cemilan Cepat:</strong> Churros, Bungeoppang (roti ikan), Corndog di booth 1F Adventure.</p>
+                <p><strong>Food Court:</strong> Terletak di Adventure B1/1F untuk Myeongdong Kyoja atau Burger King.</p>
+                <p><strong>Catatan:</strong> Karena waktu terbatas (3.5 jam), hindari restoran *sit-down* berantrean panjang.</p>
+            </div>
+            <button onclick="closeModal('foodModal')" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs transition">
+                Tutup
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal 4: Profile -->
+    <div id="profileModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-sm p-5 space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <h3 class="font-bold text-white text-base flex items-center gap-2">
+                    <i data-lucide="user" class="w-5 h-5 text-rose-400"></i> Profil Pengunjung
+                </h3>
+                <button onclick="closeModal('profileModal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="text-xs text-slate-300 space-y-2">
+                <p><strong>Tanggal Kunjungan:</strong> Senin, 30 November 2026</p>
+                <p><strong>Sesi:</strong> Sore - Malam (16.30 - 22.00 KST)</p>
+                <p><strong>Status:</strong> Express Tour Pass Active</p>
+            </div>
+            <button onclick="window.print()" class="w-full py-2.5 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-xl text-xs transition flex items-center justify-center gap-2">
+                <i data-lucide="file-down" class="w-4 h-4"></i> Cetak / Simpan PDF
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Checkbox strike-through toggle
+        function toggleCard(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.toggle('opacity-40');
+            }
+        }
+
+        // Filter attractions function
+        function filterAttractions(type) {
+            const cards = document.querySelectorAll('.attraction-card');
+            cards.forEach(card => {
+                if (type === 'all' || card.classList.contains(type)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            scrollToTimeline();
+        }
+
+        function scrollToTimeline() {
+            document.getElementById('timelineContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetChecklist() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(cb => {
+                cb.checked = false;
+                const cardId = cb.getAttribute('onchange').match(/'([^']+)'/)[1];
+                const cardEl = document.getElementById(cardId);
+                if(cardEl) cardEl.classList.remove('opacity-40');
+            });
+            filterAttractions('all');
+        }
+
+        // Modal triggers
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
