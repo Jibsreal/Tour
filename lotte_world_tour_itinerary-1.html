@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lotte World Express Tour Guide</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background-color: #fff; color: #000; }
+            .print-card { border: 1px solid #ccc; break-inside: avoid; }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen font-sans antialiased selection:bg-red-500 selection:text-white">
+
+    <!-- Top App Header -->
+    <header class="sticky top-0 z-40 bg-gray-900/95 backdrop-blur-md border-b border-gray-800 px-4 py-3">
+        <div class="max-w-md mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-red-600 flex items-center justify-center font-bold text-white shadow-lg shadow-red-600/40">
+                    LW
+                </div>
+                <div>
+                    <h1 class="text-sm font-bold leading-tight text-white">Lotte World Express</h1>
+                    <p class="text-[10px] text-gray-400">Senin, 30 Nov 2026 • After4 Pass</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="window.print()" class="no-print text-xs bg-gray-800 hover:bg-gray-700 text-gray-300 font-medium px-2.5 py-1.5 rounded-lg border border-gray-700 flex items-center gap-1 transition">
+                    <i data-lucide="printer" class="w-3.5 h-3.5"></i> PDF
+                </button>
+                <button onclick="switchTab('map')" id="nav-map-top-btn" class="no-print text-xs bg-red-600 hover:bg-red-700 text-white font-semibold px-3 py-1.5 rounded-full flex items-center gap-1.5 transition">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Map
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main App Container -->
+    <main class="max-w-md mx-auto pb-24 pt-3">
+
+        <!-- TAB: HOME / ITINERARY -->
+        <section id="tab-home" class="tab-content space-y-4 px-4">
+            
+            <!-- Hero Carousel Banner -->
+            <div class="relative rounded-2xl overflow-hidden border border-gray-800 shadow-2xl bg-gray-800">
+                <img id="hero-img" src="https://placehold.co/600x350/991b1b/ffffff?text=Lotte+World+Holiday+Wonders+2026" alt="Lotte World Hero" class="w-full h-44 object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/40 to-transparent"></div>
+                <div class="absolute bottom-3 left-4 right-4">
+                    <span class="bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Winter Special</span>
+                    <h2 class="text-base font-extrabold text-white mt-1 drop-shadow">2026 Lotte Town Christmas Market</h2>
+                    <p class="text-[11px] text-gray-300">Sensasi Horor & Suasana Natal di Seoul</p>
+                    <div class="flex gap-1.5 mt-2 justify-center">
+                        <span class="w-2 h-2 rounded-full bg-red-500"></span>
+                        <span class="w-2 h-2 rounded-full bg-gray-600"></span>
+                        <span class="w-2 h-2 rounded-full bg-gray-600"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Operating Hours Notification Bar -->
+            <div class="bg-blue-950/70 border border-blue-800/60 rounded-xl p-3 flex items-center justify-between text-xs">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="clock" class="w-4 h-4 text-blue-400 flex-shrink-0"></i>
+                    <div>
+                        <span class="text-gray-300">Park Hours Hari Ini:</span>
+                        <span class="font-bold text-white ml-1">16:30 - 21:00 KST</span>
+                    </div>
+                </div>
+                <span class="text-[10px] bg-blue-900/80 text-blue-300 font-semibold px-2 py-0.5 rounded border border-blue-700">Magic Island: ~20:00</span>
+            </div>
+
+            <!-- Quick Features Grid (Theme Park Style) -->
+            <div class="grid grid-cols-3 gap-2.5">
+                <button onclick="filterItinerary('all')" class="bg-gray-800 hover:bg-gray-750 border border-gray-750 p-3 rounded-xl flex flex-col items-center text-center transition group">
+                    <div class="w-10 h-10 rounded-full bg-red-500/10 text-red-400 flex items-center justify-center mb-1 group-hover:scale-110 transition">
+                        <i data-lucide="list-checks" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-[11px] font-semibold text-gray-200">Semua Jadwal</span>
+                </button>
+                <button onclick="filterItinerary('thrill')" class="bg-gray-800 hover:bg-gray-750 border border-gray-750 p-3 rounded-xl flex flex-col items-center text-center transition group">
+                    <div class="w-10 h-10 rounded-full bg-amber-500/10 text-amber-400 flex items-center justify-center mb-1 group-hover:scale-110 transition">
+                        <i data-lucide="flame" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-[11px] font-semibold text-gray-200">Wahana Thrill</span>
+                </button>
+                <button onclick="filterItinerary('horror')" class="bg-gray-800 hover:bg-gray-750 border border-gray-750 p-3 rounded-xl flex flex-col items-center text-center transition group">
+                    <div class="w-10 h-10 rounded-full bg-purple-500/10 text-purple-400 flex items-center justify-center mb-1 group-hover:scale-110 transition">
+                        <i data-lucide="ghost" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-[11px] font-semibold text-gray-200">Rumah Hantu</span>
+                </button>
+                <button onclick="filterItinerary('food')" class="bg-gray-800 hover:bg-gray-750 border border-gray-750 p-3 rounded-xl flex flex-col items-center text-center transition group">
+                    <div class="w-10 h-10 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-1 group-hover:scale-110 transition">
+                        <i data-lucide="utensils" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-[11px] font-semibold text-gray-200">Makan Malam</span>
+                </button>
+                <button onclick="filterItinerary('shopping')" class="bg-gray-800 hover:bg-gray-750 border border-gray-750 p-3 rounded-xl flex flex-col items-center text-center transition group">
+                    <div class="w-10 h-10 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center mb-1 group-hover:scale-110 transition">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-[11px] font-semibold text-gray-200">Mall & Market</span>
+                </button>
+                <button onclick="switchTab('map')" class="bg-gray-800 hover:bg-gray-750 border border-gray-750 p-3 rounded-xl flex flex-col items-center text-center transition group">
+                    <div class="w-10 h-10 rounded-full bg-pink-500/10 text-pink-400 flex items-center justify-center mb-1 group-hover:scale-110 transition">
+                        <i data-lucide="map" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-[11px] font-semibold text-gray-200">Park Map</span>
+                </button>
+            </div>
+
+            <!-- Time Blocking Timeline Title -->
+            <div class="flex items-center justify-between pt-2">
+                <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                    <i data-lucide="calendar" class="w-4 h-4 text-red-500"></i> Express Timeline (16:30 - 22:00)
+                </h3>
+                <span id="completed-count" class="text-xs bg-gray-800 text-red-400 px-2 py-0.5 rounded-full border border-gray-700 font-semibold">0/6 Selesai</span>
+            </div>
+
+            <!-- Timeline Cards -->
+            <div class="space-y-3">
+
+                <!-- Timeline Item 1 -->
+                <div class="timeline-item print-card bg-gray-800 border border-gray-750 rounded-2xl p-4 shadow-md transition hover:border-gray-600" data-category="thrill horror">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" onchange="toggleTask(this)" class="w-5 h-5 accent-red-600 rounded cursor-pointer">
+                            <div>
+                                <span class="text-xs font-bold text-red-400">16:30 – 16:45 (15 mnt)</span>
+                                <h4 class="text-sm font-bold text-white">Masuk & Amankan Slot Horor</h4>
+                            </div>
+                        </div>
+                        <span class="text-[10px] bg-gray-700 text-gray-300 font-medium px-2 py-0.5 rounded">Adventure 1F</span>
+                    </div>
+                    <p class="text-xs text-gray-300 mt-2 ml-7">
+                        Masuk dengan <strong>Tiket After4</strong>. Langsung menuju loket tiket tambahan <em>The Haunted House / Tomb of Horror</em> untuk ambil sesi 18:00 atau 18:30.
+                    </p>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="timeline-item print-card bg-gray-800 border border-gray-750 rounded-2xl p-4 shadow-md transition hover:border-gray-600" data-category="thrill">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" onchange="toggleTask(this)" class="w-5 h-5 accent-red-600 rounded cursor-pointer">
+                            <div>
+                                <span class="text-xs font-bold text-amber-400">16:45 – 17:45 (1 jam)</span>
+                                <h4 class="text-sm font-bold text-white">KONG x GODZILLA: THE RIDE</h4>
+                            </div>
+                        </div>
+                        <span class="text-[10px] bg-red-950/80 text-red-300 font-medium px-2 py-0.5 rounded border border-red-800">Adventure 3F</span>
+                    </div>
+                    <p class="text-xs text-gray-300 mt-2 ml-7">
+                        Prioritas utama (tidak melayani Magic Pass). Durasi wahana & pre-show ~11 menit.
+                    </p>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="timeline-item print-card bg-gray-800 border border-gray-750 rounded-2xl p-4 shadow-md transition hover:border-gray-600" data-category="thrill">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" onchange="toggleTask(this)" class="w-5 h-5 accent-red-600 rounded cursor-pointer">
+                            <div>
+                                <span class="text-xs font-bold text-blue-400">17:45 – 18:30 (45 mnt)</span>
+                                <h4 class="text-sm font-bold text-white">Atlantis Adventure / Comet Express</h4>
+                            </div>
+                        </div>
+                        <span class="text-[10px] bg-blue-950/80 text-blue-300 font-medium px-2 py-0.5 rounded border border-blue-800">Magic Island</span>
+                    </div>
+                    <p class="text-xs text-gray-300 mt-2 ml-7">
+                        Segera ke area outdoor Magic Island sebelum antrean ditutup awal. Pilih Atlantis Adventure jika antrean &lt;45 mnt, atau Comet Express.
+                    </p>
+                </div>
+
+                <!-- Timeline Item 4 -->
+                <div class="timeline-item print-card bg-gray-800 border border-gray-750 rounded-2xl p-4 shadow-md transition hover:border-gray-600" data-category="horror">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" onchange="toggleTask(this)" class="w-5 h-5 accent-red-600 rounded cursor-pointer">
+                            <div>
+                                <span class="text-xs font-bold text-purple-400">18:30 – 19:15 (45 mnt)</span>
+                                <h4 class="text-sm font-bold text-white">The Haunted House / Tomb of Horror</h4>
+                            </div>
+                        </div>
+                        <span class="text-[10px] bg-purple-950/80 text-purple-300 font-medium px-2 py-0.5 rounded border border-purple-800">Adventure</span>
+                    </div>
+                    <p class="text-xs text-gray-300 mt-2 ml-7">
+                        Masuk saat langit Seoul sudah gelap gulita untuk sensasi rumah hantu yang maksimal.
+                    </p>
+                </div>
+
+                <!-- Timeline Item 5 -->
+                <div class="timeline-item print-card bg-gray-800 border border-gray-750 rounded-2xl p-4 shadow-md transition hover:border-gray-600" data-category="food thrill">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" onchange="toggleTask(this)" class="w-5 h-5 accent-red-600 rounded cursor-pointer">
+                            <div>
+                                <span class="text-xs font-bold text-emerald-400">19:15 – 20:20 (65 mnt)</span>
+                                <h4 class="text-sm font-bold text-white">Makan Malam & Pharaoh's Fury</h4>
+                            </div>
+                        </div>
+                        <span class="text-[10px] bg-emerald-950/80 text-emerald-300 font-medium px-2 py-0.5 rounded border border-emerald-800">Adventure 1F/4F</span>
+                    </div>
+                    <p class="text-xs text-gray-300 mt-2 ml-7">
+                        Makan cepat di food court area indoor. Lalu lanjut wahana indoor Pharaoh's Fury / French Revolution menjelang taman tutup.
+                    </p>
+                </div>
+
+                <!-- Timeline Item 6 -->
+                <div class="timeline-item print-card bg-gray-800 border border-gray-750 rounded-2xl p-4 shadow-md transition hover:border-gray-600" data-category="shopping">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" onchange="toggleTask(this)" class="w-5 h-5 accent-red-600 rounded cursor-pointer">
+                            <div>
+                                <span class="text-xs font-bold text-amber-300">20:20 – 22:00 (1j 40m)</span>
+                                <h4 class="text-sm font-bold text-white">Lotte World Mall & Christmas Market</h4>
+                            </div>
+                        </div>
+                        <span class="text-[10px] bg-amber-950/80 text-amber-300 font-medium px-2 py-0.5 rounded border border-amber-800">Mall & Outdoor</span>
+                    </div>
+                    <p class="text-xs text-gray-300 mt-2 ml-7">
+                        Keluar taman menuju terowongan bawah tanah Lotte World Mall & kunjungi 2026 Lotte Town Christmas Market di World Park.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TAB: MAP VIEW -->
+        <section id="tab-map" class="tab-content hidden px-4">
+            <div class="bg-gray-800 border border-gray-700 rounded-2xl p-4 shadow-xl mb-4">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-base font-bold text-white flex items-center gap-2">
+                        <i data-lucide="map" class="w-5 h-5 text-red-400"></i> Park Maps & Direction
+                    </h2>
+                    <div class="flex bg-gray-900 rounded-lg p-0.5 border border-gray-700">
+                        <button id="btn-official-map" onclick="toggleMapSource('official')" class="px-2.5 py-1 text-xs font-semibold rounded-md bg-red-600 text-white transition">Official Map</button>
+                        <button id="btn-gmap" onclick="toggleMapSource('gmap')" class="px-2.5 py-1 text-xs font-semibold rounded-md text-gray-400 hover:text-white transition">Google Maps</button>
+                    </div>
+                </div>
+
+                <!-- Official Map View -->
+                <div id="official-map-view" class="relative">
+                    <div class="relative rounded-xl overflow-hidden border border-gray-700 bg-gray-900">
+                        <img id="park-guide-img" src="https://adventure.lotteworld.com/kor/images/usage-guide/service/guide_map_img01.jpg" alt="Lotte World Official Guide Map" class="w-full h-auto object-cover min-h-[250px] max-h-[450px]" onerror="this.onerror=null; this.src='https://placehold.co/600x800/1e293b/ffffff?text=Lotte+World+Official+Guide+Map';" />
+                    </div>
+                    <div class="mt-2 text-center">
+                        <a href="https://adventure.lotteworld.com/usage-guide/service/guide-map" target="_blank" class="inline-flex items-center gap-1.5 text-xs text-red-400 hover:text-red-300 font-semibold">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Unduh Guide Map Resmi (PDF)
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Google Maps View -->
+                <div id="gmap-view" class="hidden">
+                    <div class="relative w-full h-80 rounded-xl overflow-hidden border border-gray-700">
+                        <iframe 
+                            id="gmap-iframe"
+                            class="w-full h-full border-0"
+                            loading="lazy"
+                            allowfullscreen
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3164.7891238947023!2d127.09566277636666!3d37.51134292721868!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357ca5081329c29f%3A0xb35a09c25a075306!2sLotte%20World!5e0!3m2!1sen!2skr!4v1700000000000!5m2!1sen!2skr">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fast Navigation Locations -->
+            <div class="bg-gray-800 border border-gray-700 rounded-2xl p-4 shadow-xl mb-4">
+                <h3 class="text-xs font-bold text-gray-300 uppercase tracking-wider mb-3 flex items-center gap-2">
+                    <i data-lucide="navigation-2" class="w-4 h-4 text-amber-400"></i> Fast Navigation & Locations
+                </h3>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                    <button onclick="setMapLocation('adventure')" class="p-2.5 bg-gray-700/60 hover:bg-gray-700 rounded-xl border border-gray-600 text-left font-medium text-white flex items-center gap-2 transition">
+                        <span class="w-2 h-2 rounded-full bg-red-400"></span> Adventure Indoor
+                    </button>
+                    <button onclick="setMapLocation('magic')" class="p-2.5 bg-gray-700/60 hover:bg-gray-700 rounded-xl border border-gray-600 text-left font-medium text-white flex items-center gap-2 transition">
+                        <span class="w-2 h-2 rounded-full bg-blue-400"></span> Magic Island (Outdoor)
+                    </button>
+                    <button onclick="setMapLocation('mall')" class="p-2.5 bg-gray-700/60 hover:bg-gray-700 rounded-xl border border-gray-600 text-left font-medium text-white flex items-center gap-2 transition">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Lotte World Mall
+                    </button>
+                    <button onclick="setMapLocation('market')" class="p-2.5 bg-gray-700/60 hover:bg-gray-700 rounded-xl border border-gray-600 text-left font-medium text-white flex items-center gap-2 transition">
+                        <span class="w-2 h-2 rounded-full bg-amber-400"></span> Christmas Market
+                    </button>
+                </div>
+                <div class="mt-3 text-center">
+                    <a id="gmap-external-link" href="https://maps.app.goo.gl/wJkSjD8q25" target="_blank" class="inline-flex items-center gap-1.5 text-xs text-red-400 hover:text-red-300 font-semibold">
+                        <i data-lucide="compass" class="w-3.5 h-3.5"></i> Buka Petunjuk Arah di Google Maps
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: MY TRIP / TIPS -->
+        <section id="tab-my" class="tab-content hidden px-4 space-y-4">
+            <div class="bg-gray-800 border border-gray-700 rounded-2xl p-4 shadow-xl">
+                <h3 class="text-sm font-bold text-white mb-2 flex items-center gap-2">
+                    <i data-lucide="shield-alert" class="w-4 h-4 text-amber-400"></i> Tips Lapangan Penting
+                </h3>
+                <ul class="text-xs text-gray-300 space-y-2 list-disc list-inside">
+                    <li><strong>Tiket After4:</strong> Beli tiket masuk setelah pukul 16:00 KST untuk harga hemat.</li>
+                    <li><strong>Magic Island:</strong> Area outdoor tutup lebih awal (~20:00). Dahulukan Atlantis / Comet Express.</li>
+                    <li><strong>Aplikasi Resmi:</strong> Cek estimasi antrean real-time di app Lotte World Adventure.</li>
+                </ul>
+            </div>
+            <div class="bg-gray-800 border border-gray-700 rounded-2xl p-4 shadow-xl text-center">
+                <button onclick="window.print()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-xl text-xs flex items-center justify-center gap-2 transition">
+                    <i data-lucide="download" class="w-4 h-4"></i> Simpan / Cetak PDF Tur
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Mobile Native Style) -->
+    <nav class="no-print fixed bottom-0 left-0 right-0 z-50 bg-gray-900/95 backdrop-blur-lg border-t border-gray-800 px-6 py-2">
+        <div class="max-w-md mx-auto flex justify-between items-center text-xs">
+            <button onclick="switchTab('home')" id="tab-btn-home" class="flex flex-col items-center text-red-500 font-bold transition">
+                <i data-lucide="home" class="w-5 h-5 mb-0.5"></i>
+                <span>Beranda</span>
+            </button>
+            <button onclick="switchTab('map')" id="tab-btn-map" class="flex flex-col items-center text-gray-400 hover:text-white font-medium transition">
+                <i data-lucide="map-pin" class="w-5 h-5 mb-0.5"></i>
+                <span>Map</span>
+            </button>
+            <button onclick="switchTab('my')" id="tab-btn-my" class="flex flex-col items-center text-gray-400 hover:text-white font-medium transition">
+                <i data-lucide="user" class="w-5 h-5 mb-0.5"></i>
+                <span>My Trip</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        // Initialize Lucide Icons safely
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        });
+
+        // Switch Tabs Function
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const activeTab = document.getElementById('tab-' + tabName);
+            if (activeTab) activeTab.classList.remove('hidden');
+
+            const homeBtn = document.getElementById('tab-btn-home');
+            const mapBtn = document.getElementById('tab-btn-map');
+            const myBtn = document.getElementById('tab-btn-my');
+
+            [homeBtn, mapBtn, myBtn].forEach(btn => {
+                if(btn) {
+                    btn.className = "flex flex-col items-center text-gray-400 hover:text-white font-medium transition";
+                }
+            });
+
+            if (tabName === 'home' && homeBtn) homeBtn.className = "flex flex-col items-center text-red-500 font-bold transition";
+            if (tabName === 'map' && mapBtn) mapBtn.className = "flex flex-col items-center text-red-500 font-bold transition";
+            if (tabName === 'my' && myBtn) myBtn.className = "flex flex-col items-center text-red-500 font-bold transition";
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Toggle Task Completed
+        function toggleTask(checkbox) {
+            const card = checkbox.closest('.timeline-item');
+            if (checkbox.checked) {
+                card.classList.add('opacity-50');
+            } else {
+                card.classList.remove('opacity-50');
+            }
+            updateCompletedCount();
+        }
+
+        function updateCompletedCount() {
+            const checkboxes = document.querySelectorAll('.timeline-item input[type="checkbox"]');
+            const checked = document.querySelectorAll('.timeline-item input[type="checkbox"]:checked');
+            const countLabel = document.getElementById('completed-count');
+            if (countLabel) {
+                countLabel.innerText = `${checked.length}/${checkboxes.length} Selesai`;
+            }
+        }
+
+        // Filter Itinerary Items
+        function filterItinerary(category) {
+            switchTab('home');
+            const items = document.querySelectorAll('.timeline-item');
+            items.forEach(item => {
+                const itemCat = item.getAttribute('data-category') || '';
+                if (category === 'all' || itemCat.includes(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Map Source Switcher
+        function toggleMapSource(source) {
+            const officialView = document.getElementById('official-map-view');
+            const gmapView = document.getElementById('gmap-view');
+            const btnOfficial = document.getElementById('btn-official-map');
+            const btnGmap = document.getElementById('btn-gmap');
+
+            if (source === 'official') {
+                if(officialView) officialView.classList.remove('hidden');
+                if(gmapView) gmapView.classList.add('hidden');
+                if(btnOfficial) btnOfficial.className = "px-2.5 py-1 text-xs font-semibold rounded-md bg-red-600 text-white transition";
+                if(btnGmap) btnGmap.className = "px-2.5 py-1 text-xs font-semibold rounded-md text-gray-400 hover:text-white transition";
+            } else {
+                if(officialView) officialView.classList.add('hidden');
+                if(gmapView) gmapView.classList.remove('hidden');
+                if(btnGmap) btnGmap.className = "px-2.5 py-1 text-xs font-semibold rounded-md bg-red-600 text-white transition";
+                if(btnOfficial) btnOfficial.className = "px-2.5 py-1 text-xs font-semibold rounded-md text-gray-400 hover:text-white transition";
+            }
+        }
+
+        // Set Map Location Focus
+        function setMapLocation(type) {
+            switchTab('map');
+            toggleMapSource('gmap');
+            const iframe = document.getElementById('gmap-iframe');
+            const extLink = document.getElementById('gmap-external-link');
+            
+            if (type === 'magic') {
+                if(iframe) iframe.src = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1582.41!2d127.0988!3d37.5108!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357ca50f443b7495%3A0xc3efeeed201f89aa!2sMagic%20Island!5e0!3m2!1sen!2skr";
+                if(extLink) extLink.href = "https://maps.google.com/?q=Magic+Island+Lotte+World";
+            } else if (type === 'mall' || type === 'market') {
+                if(iframe) iframe.src = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1582.41!2d127.1025!3d37.5135!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357ca5041a8dbab9%3A0x7d025b5b290dfeb0!2sLotte%20World%20Mall!5e0!3m2!1sen!2skr";
+                if(extLink) extLink.href = "https://maps.google.com/?q=Lotte+World+Mall";
+            } else {
+                if(iframe) iframe.src = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3164.7891238947023!2d127.09566277636666!3d37.51134292721868!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357ca5081329c29f%3A0xb35a09c25a075306!2sLotte%20World!5e0!3m2!1sen!2skr";
+                if(extLink) extLink.href = "https://maps.app.goo.gl/wJkSjD8q25";
+            }
+        }
+    </script>
+</body>
+</html>
